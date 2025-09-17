@@ -13,6 +13,8 @@ export default function Header() {
 
         <NavLink to="/users">us</NavLink>
         <NavLink to="/users2">usr</NavLink>
+        <NavLink to="/posts">posts</NavLink>
+        <NavLink to="/post2">post2</NavLink>
       </nav>
     </div>
   );

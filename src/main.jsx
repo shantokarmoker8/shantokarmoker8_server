@@ -10,6 +10,10 @@ import Laptops from "./components/Laptops";
 import Users from "./components/Users";
 import Users2 from "./components/Users2";
 import UserDtails from "./components/UserDtails";
+import Posts from "./components/Posts";
+import PostDtails from "./PostDtails";
+import Post2 from "./components/Post2";
+import Post2Datils from "./components/Post2Datils";
 const usersPromise = fetch("https://jsonplaceholder.typicode.com/posts").then(
   (res) => res.json()
 );
@@ -34,11 +38,34 @@ const router = createBrowserRouter([
           </Suspense>
         ),
       },
+
       {
         path: "users/:userId",
         loader: ({ params }) =>
           fetch(`https://jsonplaceholder.typicode.com/posts/${params.userId}`),
         Component: UserDtails,
+      },
+      {
+        path: "posts",
+        loader: () => fetch("https://jsonplaceholder.typicode.com/posts"),
+        Component: Posts,
+      },
+      {
+        path: "posts/:postId",
+        loader: ({ params }) =>
+          fetch(`https://jsonplaceholder.typicode.com/posts/${params.postId}`),
+        Component: PostDtails,
+      },
+      {
+        path: "post2",
+        loader: () => fetch("https://jsonplaceholder.typicode.com/posts"),
+        Component: Post2,
+      },
+      {
+        path: "post2/:postId",
+        loader: ({ params }) =>
+          fetch(`https://jsonplaceholder.typicode.com/posts/${params.postId}`),
+        Component: Post2Datils,
       },
     ],
   },
