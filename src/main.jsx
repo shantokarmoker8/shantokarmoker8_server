@@ -9,6 +9,7 @@ import Mobiles from "./components/Mobiles/Mobiles";
 import Laptops from "./components/Laptops";
 import Users from "./components/Users";
 import Users2 from "./components/Users2";
+import UserDtails from "./components/UserDtails";
 const usersPromise = fetch("https://jsonplaceholder.typicode.com/posts").then(
   (res) => res.json()
 );
@@ -32,6 +33,12 @@ const router = createBrowserRouter([
             <Users2 usersPromise={usersPromise} />
           </Suspense>
         ),
+      },
+      {
+        path: "users/:userId",
+        loader: ({ params }) =>
+          fetch(`https://jsonplaceholder.typicode.com/posts/${params.userId}`),
+        Component: UserDtails,
       },
     ],
   },
