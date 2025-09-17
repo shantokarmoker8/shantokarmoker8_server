@@ -1,7 +1,8 @@
-import { useLoaderData } from "react-router";
+import { useLoaderData, useParams } from "react-router";
 
 export default function UserDtails() {
   const user = useLoaderData();
+  const params = useParams();
   const { id, title, body } = user;
   return (
     <div>
