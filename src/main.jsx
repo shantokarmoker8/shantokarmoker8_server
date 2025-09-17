@@ -16,6 +16,7 @@ import Post2 from "./components/Post2";
 import Post2Datils from "./components/Post2Datils";
 import Posts3 from "./components/post3/Posts3";
 import Post3Details from "./components/post3/Post3Details";
+import Blank404 from "./components/Blank404";
 const usersPromise = fetch("https://jsonplaceholder.typicode.com/posts").then(
   (res) => res.json()
 );
@@ -79,6 +80,10 @@ const router = createBrowserRouter([
         loader: ({ params }) =>
           fetch(`https://jsonplaceholder.typicode.com/posts/${params.postId}`),
         Component: Post3Details,
+      },
+      {
+        path: "*",
+        Component: Blank404,
       },
     ],
   },
