@@ -4,6 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 
 import { auth } from "./auth.js";
 import projectRouter from "./modules/projects/project.route.js";
+import blogRouter from "./modules/blogs/blog.route.js";
 
 const app = express();
 
@@ -24,5 +25,8 @@ app.get("/", (_req, res) => {
 
 // Project Routes
 app.use("/api/v1/projects", projectRouter);
+
+// Blog Routes
+app.use("/api/v1/blogs", blogRouter);
 
 export default app;
