@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
+import * as helmet from "helmet";
 import swaggerUi from "swagger-ui-express";
 import { toNodeHandler } from "better-auth/node";
 
@@ -25,7 +25,7 @@ import { authLimiter } from "./middlewares/auth-rate-limit.middleware.js";
 const app = express();
 
 // Security Middleware
-app.use(helmet());
+app.use(helmet.default());
 
 // CORS Configuration
 app.use(
