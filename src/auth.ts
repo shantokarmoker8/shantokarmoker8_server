@@ -13,7 +13,7 @@ export const auth = betterAuth({
     enabled: true,
   },
 
-  trustedOrigins: [env.BETTER_AUTH_URL],
+  trustedOrigins: [env.BETTER_AUTH_URL, env.FRONTEND_URL],
 
   plugins: [admin()],
 });

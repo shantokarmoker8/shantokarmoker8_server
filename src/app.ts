@@ -5,6 +5,7 @@ import swaggerUi from "swagger-ui-express";
 import { toNodeHandler } from "better-auth/node";
 
 import { auth } from "./auth.js";
+import { env } from "./config/env.js";
 import swaggerDocument from "./docs/swagger.js";
 
 import projectRouter from "./modules/projects/project.route.js";
@@ -29,7 +30,7 @@ app.use(helmet());
 // CORS Configuration
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: env.FRONTEND_URL,
     credentials: true,
   }),
 );
