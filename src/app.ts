@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 import { toNodeHandler } from "better-auth/node";
 
 import { auth } from "./auth.js";
@@ -15,12 +16,28 @@ import dashboardRouter from "./modules/dashboard/dashboard.route.js";
 
 import { notFoundHandler } from "./middlewares/not-found.middleware.js";
 import { globalErrorHandler } from "./middlewares/error.middleware.js";
+import { apiLimiter } from "./middlewares/rate-limit.middleware.js";
+import { authLimiter } from "./middlewares/auth-rate-limit.middleware.js";
 
 const app = express();
 
-app.use(cors());
+// Security Middleware
+app.use(helmet());
 
-// Better Auth handler must be before express.json()
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
+
+// General API Rate Limiter
+app.use("/api", apiLimiter);
+
+// Login Rate Limiter
+app.use("/api/auth/sign-in/email", authLimiter);
+
+// Better Auth Handler
 app.all("/api/auth/{*any}", toNodeHandler(auth));
 
 app.use(express.json());
@@ -57,10 +74,10 @@ app.use("/api/v1/education", educationRouter);
 // Dashboard Routes
 app.use("/api/v1/dashboard", dashboardRouter);
 
-// Not Found Handler (must be after all routes)
+// Not Found Handler
 app.use(notFoundHandler);
 
-// Global Error Handler (must be last)
+// Global Error Handler
 app.use(globalErrorHandler);
 
 export default app;
