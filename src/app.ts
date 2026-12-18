@@ -11,6 +11,7 @@ import contactRouter from "./modules/contacts/contact.route.js";
 import skillRouter from "./modules/skills/skill.route.js";
 import experienceRouter from "./modules/experiences/experience.route.js";
 import educationRouter from "./modules/education/education.route.js";
+import dashboardRouter from "./modules/dashboard/dashboard.route.js";
 
 const app = express();
 
@@ -49,5 +50,8 @@ app.use("/api/v1/experiences", experienceRouter);
 
 // Education Routes
 app.use("/api/v1/education", educationRouter);
+
+// Dashboard Routes
+app.use("/api/v1/dashboard", dashboardRouter);
 
 export default app;
