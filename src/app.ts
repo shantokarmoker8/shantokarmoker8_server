@@ -58,8 +58,32 @@ app.get("/", (_req, res) => {
   });
 });
 
-// Swagger API Documentation
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+// Swagger UI Static Assets
+app.use(
+  "/swagger-ui",
+  express.static("public/swagger-ui", {
+    index: false,
+  }),
+);
+
+// Generate Swagger HTML with correct asset paths
+const swaggerHtml = swaggerUi
+  .generateHTML(swaggerDocument)
+  .replaceAll("./swagger-ui.css", "/swagger-ui/swagger-ui.css")
+  .replaceAll("./swagger-ui-bundle.js", "/swagger-ui/swagger-ui-bundle.js")
+  .replaceAll(
+    "./swagger-ui-standalone-preset.js",
+    "/swagger-ui/swagger-ui-standalone-preset.js",
+  )
+  .replaceAll("./swagger-ui-init.js", "/api-docs/swagger-ui-init.js");
+
+// Swagger initialization script and static files
+app.use("/api-docs", swaggerUi.serveFiles(swaggerDocument));
+
+// Swagger documentation page
+app.get("/api-docs/", (_req, res) => {
+  res.type("html").send(swaggerHtml);
+});
 
 // Project Routes
 app.use("/api/v1/projects", projectRouter);
