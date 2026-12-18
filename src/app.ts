@@ -13,6 +13,9 @@ import experienceRouter from "./modules/experiences/experience.route.js";
 import educationRouter from "./modules/education/education.route.js";
 import dashboardRouter from "./modules/dashboard/dashboard.route.js";
 
+import { notFoundHandler } from "./middlewares/not-found.middleware.js";
+import { globalErrorHandler } from "./middlewares/error.middleware.js";
+
 const app = express();
 
 app.use(cors());
@@ -53,5 +56,11 @@ app.use("/api/v1/education", educationRouter);
 
 // Dashboard Routes
 app.use("/api/v1/dashboard", dashboardRouter);
+
+// Not Found Handler (must be after all routes)
+app.use(notFoundHandler);
+
+// Global Error Handler (must be last)
+app.use(globalErrorHandler);
 
 export default app;
