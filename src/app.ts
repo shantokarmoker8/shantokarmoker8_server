@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import * as helmet from "helmet";
+import { createRequire } from "node:module";
 import swaggerUi from "swagger-ui-express";
 import { toNodeHandler } from "better-auth/node";
 
@@ -22,10 +22,14 @@ import { globalErrorHandler } from "./middlewares/error.middleware.js";
 import { apiLimiter } from "./middlewares/rate-limit.middleware.js";
 import { authLimiter } from "./middlewares/auth-rate-limit.middleware.js";
 
+// Load Helmet using CommonJS for Vercel compatibility
+const require = createRequire(import.meta.url);
+const helmet = require("helmet") as typeof import("helmet").default;
+
 const app = express();
 
 // Security Middleware
-app.use(helmet.default());
+app.use(helmet());
 
 // CORS Configuration
 app.use(
