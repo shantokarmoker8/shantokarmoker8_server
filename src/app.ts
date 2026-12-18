@@ -10,6 +10,7 @@ import commentRouter from "./modules/comments/comment.route.js";
 import contactRouter from "./modules/contacts/contact.route.js";
 import skillRouter from "./modules/skills/skill.route.js";
 import experienceRouter from "./modules/experiences/experience.route.js";
+import educationRouter from "./modules/education/education.route.js";
 
 const app = express();
 
@@ -45,5 +46,8 @@ app.use("/api/v1/skills", skillRouter);
 
 // Experience Routes
 app.use("/api/v1/experiences", experienceRouter);
+
+// Education Routes
+app.use("/api/v1/education", educationRouter);
 
 export default app;
