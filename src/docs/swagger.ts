@@ -10,6 +10,10 @@ const swaggerDocument = {
 
   servers: [
     {
+      url: "https://shantokarmoker8-server.vercel.app",
+      description: "Production Server",
+    },
+    {
       url: "http://localhost:4000",
       description: "Local Development Server",
     },
