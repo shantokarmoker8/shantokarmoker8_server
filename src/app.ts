@@ -1,9 +1,11 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import swaggerUi from "swagger-ui-express";
 import { toNodeHandler } from "better-auth/node";
 
 import { auth } from "./auth.js";
+import swaggerDocument from "./docs/swagger.js";
 
 import projectRouter from "./modules/projects/project.route.js";
 import blogRouter from "./modules/blogs/blog.route.js";
@@ -24,6 +26,7 @@ const app = express();
 // Security Middleware
 app.use(helmet());
 
+// CORS Configuration
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -49,6 +52,9 @@ app.get("/", (_req, res) => {
     message: "Shanto Karmoker Portfolio API is running!",
   });
 });
+
+// Swagger API Documentation
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Project Routes
 app.use("/api/v1/projects", projectRouter);
