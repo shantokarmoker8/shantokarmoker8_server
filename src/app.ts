@@ -3,9 +3,11 @@ import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
 
 import { auth } from "./auth.js";
+
 import projectRouter from "./modules/projects/project.route.js";
 import blogRouter from "./modules/blogs/blog.route.js";
 import commentRouter from "./modules/comments/comment.route.js";
+import contactRouter from "./modules/contacts/contact.route.js";
 
 const app = express();
 
@@ -32,5 +34,8 @@ app.use("/api/v1/blogs", blogRouter);
 
 // Comment Routes
 app.use("/api/v1/comments", commentRouter);
+
+// Contact Routes
+app.use("/api/v1/contacts", contactRouter);
 
 export default app;
